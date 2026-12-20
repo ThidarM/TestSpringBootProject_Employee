@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Employee</title>
+</head>
+<body>
+	<a th:href="@{/add}">Add Employee</a>
+	<br>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Dob</th>
+				<th>Position</th>
+				<th>Department</th>
+				<th>Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="emp:${employees}">
+				<td th:text="${emp.id}"></td>
+				<td th:text="${emp.name}"></td>
+				<td th:text="${emp.dob}"></td>
+				<td th:text="${emp.position}"></td>
+				<td th:text="${emp.department}"></td>
+				<td><a th:href="@{/edit/{id}(id=${emp.id})}"> Edit </a></td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(employees)}">
+				<td>No Employee records found.</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

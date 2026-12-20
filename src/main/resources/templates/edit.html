@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form th:action="@{/edit}" th:object="${employee}" method="post">
+
+<input type="hidden" th:field="*{id}">
+
+Name:<input type="text" th:field="*{name}" required="required"><br>
+
+Dob:<input type="date" th:field="*{dob}" required="required"><br>
+
+position:<input type="text" th:field="*{position}" required="required"><br>
+
+Department:<select th:field="*{departmentId}" required="required">
+		<option value="">--Select Department--</option>
+		<option th:each="dept:${departments}"
+		th:value="${dept.id}"
+		th:text="${dept.name}">
+		</option>
+</select><br>
+
+<input type="submit" value="Update"> <a th:href="@{/list}">Cancel</a>
+	</form>
+</body>
+</html>
